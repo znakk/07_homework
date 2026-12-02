@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* xs */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: 1s;
+        }
+
+
+
+        h3 {
+            margin: 0.5rem 0;
+        }
+
+        .container {
+            width: 100%;
+            padding: 0 15px;
+            margin: auto;
+
+        }
+
+        .right {
+            display: none;
+        }
+
+        .col {
+            width: 100%;
+            border-bottom: 1px solid #333;
+            padding: 15px;
+            margin: 1.5% 0;
+            text-align: center;
+
+            .a {
+                text-align: left;
+            }
+
+            img {
+                width: 50%;
+                vertical-align: middle;
+            }
+
+            p {
+                text-align: left;
+            }
+        }
+
+
+
+        @media(min-width: 600px) {
+            .container {
+                width: 100%;
+
+                .right {
+                    display: block;
+                    width: 100%;
+                    height: 100vh;
+                    /* background: lightblue; */
+                    position: relative;
+
+                    img {
+                        width: 150px;
+                        vertical-align: middle;
+
+                        /* 跟網頁背景同色 */
+                        background: white;
+                        /* 空格的寬度，想空多少就改多少 */
+                        padding: 10px;
+                        /* 白邊變成圓的，空出來的形狀比較自然 */
+                        /* border-radius: 50%; */
+                    }
+
+                    .wda {
+                        width: 220px;
+                        text-align: center;
+                        position: absolute;
+                        top: 300px;
+                        left: 910px;
+
+                        p {
+                            font-size: 12.3px;
+                        }
+
+                        img {
+                            width: 210px;
+                        }
+                    }
+
+                    .html {
+                        text-align: center;
+                        position: absolute;
+                        top: 50px;
+                        left: 160px;
+                    }
+
+                    .css {
+                        text-align: center;
+                        position: absolute;
+                        top: 0px;
+                        left: 540px;
+                    }
+
+                    .js {
+                        text-align: center;
+                        position: absolute;
+                        top: 370px;
+                        left: 260px;
+                    }
+
+                    .jq {
+                        text-align: center;
+                        position: absolute;
+                        top: 600px;
+                        left: 560px;
+                    }
+
+                    .bs {
+                        text-align: center;
+                        position: absolute;
+                        top: 50px;
+                        left: 1290px;
+                    }
+
+                    .sass {
+                        text-align: center;
+                        position: absolute;
+                        top: 260px;
+                        left: 1540px;
+                    }
+
+                    .vue {
+                        text-align: center;
+                        position: absolute;
+                        top: 500px;
+                        left: 1380px;
+                    }
+
+                    .lines {
+                        position: absolute;
+                        top: 0;
+                        left: 0;
+                        width: 100%;
+                        height: 100%;
+
+                        line {
+                            /* 線條顏色 */
+                            stroke: #aaa;
+                            /* 粗細 */
+                            stroke-width: 2;
+                            /* 想要虛線就加這行 */
+                            /* stroke-dasharray: 6 4; */
+                        }
+                    }
+                }
+
+                .row {
+                    display: none;
+                }
+            }
+
+
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col">
+                <img src="./wda.png">
+                <h3 style="font-size: 30px;">泰山職訓局</h3>
+                <h3>從零開始的網頁設計課程</h3>
+                <p style="text-align: center;">
+                    轉職網頁開發人員 &nbsp; 掌握就業必備職能<br>
+                    由淺入深學習技術 &nbsp; 強化職場的競爭力
+                </p>
+            </div>
+            <div class="col">
+                <img src="./html.png">
+                <h3 class="a">Html</h3>
+                <p>
+                    超文件標示語言（英語：HyperText Markup
+                    Language，簡稱：HTML）是一種用於建立網頁的標準標記式語言。HTML是一種基礎技術，常與CSS、JavaScript一起被眾多網站用於設計網頁、網頁應用程式以及行動應用程式的使用者介面[3]。網頁瀏覽器可以讀取HTML檔案，並將其渲染成視覺化網頁。HTML檔案以「.htm」和「.html」為檔名，是一種純文字檔案，可以使用記事本、寫字板等文字編輯器進行編輯，也可以使用Frontpage、Dreamweaver等網頁製作軟體進行快速建立與編輯。HTML描述了網站的結構語意隨著線索的呈現，使之成為標記式語言而非程式語言。
+                </p>
+            </div>
+            <div class="col">
+                <img src="./css.png">
+                <h3 class="a">CSS3</h3>
+                <p>
+                    階層式樣式表（英語：Cascading Style
+                    Sheets，縮寫CSS，又稱串樣式列表、級聯樣式表、串接樣式表、層曡樣式表）是一種用來為結構化文件（如HTML文件或XML應用）添加樣式（字體、間距和顏色等）的電腦語言，由W3C定義和維護。CSS3現在已被大部分現代瀏覽器支援，而下一版的CSS4仍在開發中。
+                </p>
+            </div>
+            <div class="col">
+                <img src="./bs.png">
+                <h3 class="a">Bootstrap</h3>
+                <p>
+                    Bootstrap是一組用於網站和網路應用程式開發的開源前端框架，包括HTML、CSS及JavaScript的框架，提供字體排印、表單、按鈕、導航及其他各種元件及Javascript擴充套件，旨在使動態網頁和Web應用的開發更加容易。
+                </p>
+            </div>
+            <div class="col">
+                <img src="./sass.png">
+                <h3 class="a">Sass</h3>
+                <p>
+                    Sass（英文全稱：Syntactically Awesome Stylesheets）是一個最初由Hampton Catlin設計並由Natalie
+                    Weizenbaum開發的層疊樣式表語言。[3][4]在開發最初版本之後，Weizenbaum和Chris
+                    Eppstein繼續通過SassScript來繼續擴充Sass的功能。SassScript是一個在Sass檔案中使用的小型手稿語言。
+                </p>
+            </div>
+            <div class="col">
+                <img src="./vue.png">
+                <h3 class="a">Vue.js</h3>
+                <p>
+                    Vue.js（/vjuː/，簡稱Vue）是一個用於建立使用者介面的開源MVVM前端JavaScript框架，也是一個建立單頁應用的Web應用框架[4]。Vue.js由尤雨溪建立，由他和其他活躍的核心團隊成員維護[5]。
+                </p>
+            </div>
+            <div class="col">
+                <img src="./jq.png">
+                <h3 class="a">jQuery</h3>
+                <p>jQuery是一套跨瀏覽器的JavaScript函式庫，用於簡化HTML與JavaScript之間的操作。[2]約翰·雷西格（John Resig）在2006年1月的BarCamp
+                    NYC上釋出了第一個版本。目前由Dave Methvin領導的團隊進行開發。全球前10,000個訪問最高的網站中，有65%使用了jQuery，是曾經最受歡迎的JavaScript函式庫[3][4]。
+                </p>
+            </div>
+            <div class="col">
+                <img src="./js.png">
+                <h3 class="a">JavaScript</h3>
+                <p>
+                    JavaScript（通常縮寫為JS）是一門基於原型和頭等函式的多範式進階直譯程式語言[9][10]，它支援物件導向程式設計、指令式編程和函數式程式設計。它提供方法來操控文字、陣列、日期以及正規表示式等。不支援I/O，比如網路、儲存和圖形等，但這些都可以由它的宿主環境提供支援。它由Ecma透過ECMAScript實作語言的標準化[9]。目前，它被世界上的絕大多數網站所使用，也被世界主流瀏覽器（Chrome、Firefox、Safari和Opera）所支援。
+                </p>
+            </div>
+        </div>
+        <div class="right">
+            <!-- 為什麼可以直接拿 left / top 來算
+            .right 有設 position: relative，SVG 又貼齊 .right 的左上角（top: 0; left: 0）。所以 SVG 的 (0, 0) 就是 .right 的左上角，跟你寫 left 和
+            top 時的基準點是同一個點，數字可以直接拿來用。 -->
+            <svg class="lines">
+                <!-- 從中間的 wda 連到各個圖示 -->
+                <!-- 一般圖示的圖片寬是 150px。高度我不知道，所以先假設是正方形，也就是 150，一半是 75。 -->
+                <!-- 元素  left top   (x = left + 75)  (y = top + 75)
+                     html  160  50            235             125
+                     css   540  0             615             75
+                     js    260  370           335             445
+                     jq    560  600           635             675 
+                     bs    1290 50            1365            125
+                     sass  1540 260           1615            335
+                     vue   1380 500           1455            575-->
+                <!-- 中間的 wda（起點）
+                x： .wda 寬 220，left: 910，所以 910 + 220 / 2 = 1020
+                y： 圖片寬 210，當正方形算的話中心是 300 + 105 = 405。我抓的 420 稍微偏低，是估的，不是精算出來的。你可以改成 405，或依你想要的位置調整。 -->
+                <line x1="1020" y1="420" x2="235" y2="155" /> <!-- html -->
+                <line x1="1020" y1="420" x2="615" y2="105" /> <!-- css -->
+                <line x1="1020" y1="420" x2="335" y2="475" /> <!-- js -->
+                <line x1="1020" y1="420" x2="635" y2="705" /> <!-- jq -->
+                <line x1="1020" y1="420" x2="1365" y2="125" /> <!-- bs -->
+                <line x1="1020" y1="420" x2="1615" y2="335" /> <!-- sass -->
+                <line x1="1020" y1="420" x2="1455" y2="575" /> <!-- vue -->
+            </svg>
+            <div class="wda">
+                <img src="./wda.png">
+                <h3 style="font-size: 30px;">泰山職訓局</h3>
+                <h3>從零開始的網頁設計課程</h3>
+                <p style="text-align: center;">
+                    轉職網頁開發人員 &nbsp; 掌握就業必備職能<br>
+                    由淺入深學習技術 &nbsp; 強化職場的競爭力
+                </p>
+            </div>
+            <div class="html">
+                <img src="./html.png">
+                <h3>Html</h3>
+            </div>
+            <!-- <div class="htmlLine"></div> -->
+            <div class="css">
+                <img src="./css.png">
+                <h3>CSS3</h3>
+            </div>
+            <div class="bs">
+                <img src="./bs.png">
+                <h3>Bootstrap</h3>
+            </div>
+            <div class="sass">
+                <img src="./sass.png">
+                <h3>Sass</h3>
+            </div>
+            <div class="vue">
+                <img src="./vue.png">
+                <h3>Vue.js</h3>
+            </div>
+            <div class="jq">
+                <img src="./jq.png">
+                <h3>jQuery</h3>
+            </div>
+            <div class="js">
+                <img src="./js.png">
+                <h3>JavaScript</h3>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
