@@ -1,0 +1,17 @@
+# 機密檔案：絕對不上傳
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+serviceAccount*.json
+
+# 不需要上傳的檔案
+node_modules/
+.vercel/
+Thumbs.db
+.DS_Store
+
+# 只給自己看的說明
+進度與帶回家說明.pdf

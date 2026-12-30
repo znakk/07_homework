@@ -1,0 +1,5 @@
+{
+	"counties": ["臺北市", "高雄市"],
+	"rainAlert": 50,
+	"coldAlert": 14
+}

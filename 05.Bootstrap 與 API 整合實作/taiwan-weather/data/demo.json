@@ -1,0 +1,27 @@
+{
+	"note": "示範用的虛構資料，不是真實天氣",
+	"counties": [
+		{"name":"基隆市","min":16,"max":20,"pop":80,"weather":"陰短暫雨","code":11},
+		{"name":"臺北市","min":16,"max":21,"pop":60,"weather":"多雲短暫雨","code":8},
+		{"name":"新北市","min":15,"max":21,"pop":60,"weather":"多雲短暫雨","code":8},
+		{"name":"桃園市","min":15,"max":21,"pop":30,"weather":"陰時多雲","code":5},
+		{"name":"新竹市","min":15,"max":22,"pop":20,"weather":"多雲","code":4},
+		{"name":"新竹縣","min":14,"max":22,"pop":20,"weather":"多雲","code":4},
+		{"name":"苗栗縣","min":14,"max":23,"pop":10,"weather":"多雲時晴","code":3},
+		{"name":"臺中市","min":15,"max":25,"pop":10,"weather":"晴時多雲","code":2},
+		{"name":"彰化縣","min":15,"max":24,"pop":10,"weather":"晴時多雲","code":2},
+		{"name":"南投縣","min":13,"max":25,"pop":10,"weather":"晴時多雲","code":2},
+		{"name":"雲林縣","min":14,"max":25,"pop":10,"weather":"晴時多雲","code":2},
+		{"name":"嘉義市","min":14,"max":26,"pop":0,"weather":"晴天","code":1},
+		{"name":"嘉義縣","min":14,"max":26,"pop":0,"weather":"晴天","code":1},
+		{"name":"臺南市","min":16,"max":26,"pop":0,"weather":"晴天","code":1},
+		{"name":"高雄市","min":19,"max":27,"pop":0,"weather":"晴天","code":1},
+		{"name":"屏東縣","min":19,"max":28,"pop":10,"weather":"晴時多雲","code":2},
+		{"name":"宜蘭縣","min":16,"max":20,"pop":90,"weather":"陰陣雨或雷雨","code":15},
+		{"name":"花蓮縣","min":18,"max":23,"pop":50,"weather":"多雲短暫雨","code":8},
+		{"name":"臺東縣","min":19,"max":24,"pop":30,"weather":"多雲","code":4},
+		{"name":"澎湖縣","min":17,"max":21,"pop":10,"weather":"多雲時晴","code":3},
+		{"name":"金門縣","min":12,"max":19,"pop":0,"weather":"晴時多雲","code":2},
+		{"name":"連江縣","min":10,"max":14,"pop":20,"weather":"有霧","code":24}
+	]
+}
