@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>全台氣象主播台｜22 縣市天氣地圖</title>
+	<meta name="description" content="像新聞氣象一樣看全台 22 縣市天氣，點縣市看分析，也能設定自己的專屬預報。">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css">
+	<link rel="stylesheet" href="./css/style.css">
+	<link rel="stylesheet" href="./css/weather-icons.css">
+</head>
+<body>
+	<header class="navbar site-nav sticky-top">
+		<div class="container-fluid px-3 px-lg-4 gap-2">
+			<h1 class="navbar-brand mb-0">全台氣象主播台</h1>
+			<time id="clock" class="nav-clock d-none d-md-block"></time>
+			<form id="searchForm" class="ms-auto search-form" role="search">
+				<div class="input-group">
+					<input id="searchInput" class="form-control" type="search" list="countyList" placeholder="搜尋縣市，例如台中" aria-label="搜尋縣市" autocomplete="off">
+					<button class="btn btn-warning" type="submit" aria-label="搜尋"><i class="bi bi-search"></i></button>
+				</div>
+				<datalist id="countyList"></datalist>
+			</form>
+		</div>
+	</header>
+
+	<main class="container-fluid px-3 px-lg-4 py-3">
+		<div id="status" aria-live="polite"></div>
+
+		<div class="row g-3">
+			<section class="col-12 col-lg-8" aria-label="全台天氣地圖">
+				<div class="stage">
+					<div class="stage-bar">
+						<div id="periodButtons" class="btn-group" role="group" aria-label="預報時段"></div>
+						<div class="btn-group" role="group" aria-label="地圖底色">
+							<button type="button" class="btn btn-stage active" data-layer="temp" aria-pressed="true">氣溫</button>
+							<button type="button" class="btn btn-stage" data-layer="pop" aria-pressed="false">降雨機率</button>
+						</div>
+						<div class="form-check form-switch only-mine">
+							<input id="onlyMine" class="form-check-input" type="checkbox" role="switch">
+							<label class="form-check-label" for="onlyMine">只看我的縣市</label>
+						</div>
+					</div>
+
+					<div id="mapWrap" class="map-wrap">
+						<svg id="map" role="group" aria-label="台灣各縣市天氣地圖，選擇縣市可看詳細分析"></svg>
+						<div id="legend" class="legend"></div>
+					</div>
+
+					<div id="lowerThird" class="lower-third" hidden>
+						<div id="ltName" class="lt-name"></div>
+						<div class="lt-body">
+							<div id="ltMain" class="lt-main"></div>
+							<div id="ltText" class="lt-text"></div>
+						</div>
+						<div class="lt-controls">
+							<button type="button" class="btn btn-lt" data-tour="prev" aria-label="上一個縣市"><i class="bi bi-skip-start-fill"></i></button>
+							<button type="button" class="btn btn-lt" data-tour="toggle" id="tourToggle" aria-label="暫停播報"><i class="bi bi-pause-fill"></i></button>
+							<button type="button" class="btn btn-lt" data-tour="next" aria-label="下一個縣市"><i class="bi bi-skip-end-fill"></i></button>
+							<button type="button" class="btn btn-warning btn-sm fw-bold" data-tour="open">看分析</button>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<aside class="col-12 col-lg-4" aria-labelledby="mineTitle">
+				<div class="mine">
+					<div class="d-flex align-items-center justify-content-between mb-3">
+						<h2 id="mineTitle" class="mine-title">我的專屬預報</h2>
+						<button class="btn btn-outline-dark btn-sm" type="button" data-bs-toggle="collapse" data-bs-target="#alertSettings" aria-expanded="false" aria-controls="alertSettings"><i class="bi bi-bell"></i> 提醒設定</button>
+					</div>
+
+					<div id="alertSettings" class="collapse">
+						<div class="alert-settings">
+							<label class="form-label" for="rainAlert">降雨機率達 <output id="rainOut"></output>% 提醒帶傘</label>
+							<input id="rainAlert" class="form-range" type="range" min="10" max="100" step="10">
+							<label class="form-label mt-2" for="coldAlert">低溫到 <output id="coldOut"></output>°C 提醒保暖</label>
+							<input id="coldAlert" class="form-range" type="range" min="5" max="25" step="1">
+						</div>
+					</div>
+
+					<form id="addForm" class="input-group mb-3">
+						<select id="addSelect" class="form-select" aria-label="選擇要加入的縣市"></select>
+						<button class="btn btn-dark" type="submit">加入</button>
+					</form>
+
+					<div id="mineList" class="mine-list"></div>
+				</div>
+			</aside>
+		</div>
+	</main>
+
+	<footer class="site-footer container-fluid px-3 px-lg-4 py-3">
+		資料來源：<a href="https://opendata.cwa.gov.tw/index" target="_blank" rel="noopener">中央氣象署開放資料平臺</a>（F-C0032-001、F-D0047-089、F-D0047-091、O-A0003-001）。
+		縣市界線：內政部國土測繪中心，經 <a href="https://github.com/dkaoster/taiwan-atlas" target="_blank" rel="noopener">taiwan-atlas</a> 簡化。
+	</footer>
+
+	<div class="modal fade" id="detailModal" tabindex="-1" aria-labelledby="detailTitle" aria-hidden="true">
+		<div class="modal-dialog modal-xl modal-dialog-scrollable modal-fullscreen-md-down">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h2 class="modal-title" id="detailTitle"></h2>
+					<button id="detailPin" type="button" class="btn btn-outline-dark btn-sm ms-3"></button>
+					<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="關閉"></button>
+				</div>
+				<div class="modal-body" id="detailBody"></div>
+			</div>
+		</div>
+	</div>
+
+	<div class="toast-container position-fixed bottom-0 end-0 p-3">
+		<div id="toast" class="toast text-bg-dark" role="status" aria-live="polite"><div id="toastText" class="toast-body"></div></div>
+	</div>
+
+	<!-- 順序很重要：被呼叫的檔案放前面，main.js 一定最後 -->
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/axios@1.20.0/dist/axios.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js"></script>
+	<script src="./js/api.js"></script>
+	<script src="./js/demo.js"></script>
+	<script src="./js/icons.js"></script>
+	<script src="./js/ui.js"></script>
+	<script src="./js/map.js"></script>
+	<script src="./js/chart.js"></script>
+	<script src="./js/detail.js"></script>
+	<script src="./js/main.js"></script>
+</body>
+</html>
