@@ -76,7 +76,6 @@ taiwan-weather/
 ├── data/                   # 地圖界線、預設設定、示範資料
 ├── images/                 # README 預覽截圖
 ├── dev-server.mjs          # 本機測試伺服器
-├── start.bat               # Windows 雙擊啟動
 ├── .env.example            # 環境變數範本（不含金鑰）
 └── README.md
 ```
@@ -86,7 +85,7 @@ taiwan-weather/
 需要 Node.js 20 以上，不必安裝套件。Live Server 不會執行 `api/` 裡的後端程式，所以請用下列方式啟動。
 
 1. 下載或 Clone 本專案：`git clone <專案網址>`
-2. 將 `.env.example` 複製成 `.env`，在 `CWA_API_KEY=` 後面填入氣象署授權碼（Windows 也可以直接雙擊 `start.bat`，會自動完成步驟 3、4）
+2. 將 `.env.example` 複製成 `.env`，在 `CWA_API_KEY=` 後面填入氣象署授權碼
 3. 在專案資料夾執行 `node dev-server.mjs`
 4. 用瀏覽器打開 `http://127.0.0.1:3000`
 
